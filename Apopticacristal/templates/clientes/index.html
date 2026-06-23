@@ -1,0 +1,82 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Óptica Cristal</title>
+
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+
+</head>
+
+<body>
+
+<h1>Clientes - Óptica Cristal</h1>
+
+<a href="{% url 'crear' %}">
+    Nuevo cliente
+</a>
+
+<br><br>
+
+<table>
+
+<tr>
+    <th>Nombre</th>
+    <th>Apellido</th>
+    <th>DNI</th>
+    <th>Acciones</th>
+</tr>
+
+
+{% for cliente in clientes %}
+
+<tr>
+
+    <td>{{ cliente.nombre }}</td>
+
+    <td>{{ cliente.apellido }}</td>
+
+    <td>{{ cliente.dni }}</td>
+
+
+    <td>
+
+        <a href="{% url 'detalle' cliente.id %}">
+            Ver
+        </a>
+
+
+        <a href="{% url 'modificar' cliente.id %}">
+            Editar
+        </a>
+
+
+        <a href="{% url 'eliminar' cliente.id %}">
+            Eliminar
+        </a>
+
+    </td>
+
+</tr>
+
+
+{% empty %}
+
+<tr>
+    <td colspan="4">
+        No hay clientes registrados
+    </td>
+</tr>
+
+
+{% endfor %}
+
+
+</table>
+
+</body>
+
+</html>

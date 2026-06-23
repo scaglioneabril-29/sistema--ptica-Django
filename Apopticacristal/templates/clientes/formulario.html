@@ -1,0 +1,49 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Formulario Cliente - Óptica Cristal</title>
+
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+
+</head>
+
+
+<body>
+
+<h1>Formulario Cliente</h1>
+
+<div class="formulario">
+
+<form method="POST">
+
+    {% csrf_token %}
+
+
+    {{ formulario.as_p }}
+
+
+    <button type="submit">
+        Guardar
+    </button>
+
+
+</form>
+
+
+
+<br>
+
+
+<a href="{% url 'index' %}">
+    Volver
+</a>
+
+</div>
+
+</body>
+
+</html>

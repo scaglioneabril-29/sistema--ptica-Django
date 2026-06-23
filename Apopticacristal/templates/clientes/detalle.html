@@ -1,0 +1,66 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Detalle Cliente - Óptica Cristal</title>
+
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+
+</head>
+
+
+<body>
+
+<h1>Detalle del Cliente</h1>
+
+<div class="card">
+
+<p>
+Nombre:
+{{ cliente.nombre }}
+</p>
+
+
+<p>
+Apellido:
+{{ cliente.apellido }}
+</p>
+
+
+<p>
+DNI:
+{{ cliente.dni }}
+</p>
+
+
+<p>
+Edad:
+{{ cliente.edad }}
+</p>
+
+
+<p>
+Telefono:
+{{ cliente.telefono }}
+</p>
+
+
+<p>
+Email:
+{{ cliente.email }}
+</p>
+
+
+
+<a href="{% url 'index' %}">
+    Volver
+</a>
+
+</div>
+
+</body>
+
+</html>
